@@ -1,0 +1,727 @@
+:root {
+    --ceplan-red-80: #9a1413;
+    --ceplan-blue-60: #0156ac;
+    --ceplan-blue-30: #92b6db;
+    --ceplan-blue-link: #006ddb;
+    --ceplan-neutral-10: #fefefe;
+    --ceplan-neutral-20: #f8f8f8;
+    --ceplan-neutral-40: #c9cdd0;
+    --ceplan-neutral-70: #747d86;
+    --ceplan-neutral-80: #515d68;
+    --ceplan-neutral-100: #181a1c;
+    --ceplan-amber: #ffb10f;
+    --ceplan-green-bg: #e6f3ed;
+    --ceplan-green-text: #005e35;
+    --ceplan-toast-bg: #dfedff;
+    --ceplan-error: #af0505;
+    --ceplan-sidebar-active-bg: #fae6e6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--ceplan-neutral-20);
+    color: var(--ceplan-neutral-100);
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header institucional ---------- */
+.ceplan-header {
+    background-color: var(--ceplan-red-80);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+}
+
+.ceplan-header .logo-text {
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.ceplan-header .logo-img {
+    height: 32px;
+}
+
+.ceplan-header .help-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* ---------- Contenido central ---------- */
+.ceplan-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 40px 16px;
+    overflow: hidden;
+}
+
+.ceplan-bg-illustration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ---------- Tarjeta de login ---------- */
+.login-card-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 376px;
+}
+
+.login-card {
+    background-color: var(--ceplan-neutral-10);
+    border-radius: 8px;
+    padding: 28px 40px;
+}
+
+/* Toggle DNI / CE */
+.doc-toggle {
+    display: flex;
+    width: 100%;
+}
+
+.doc-toggle .btn-toggle {
+    flex: 1;
+    height: 36px;
+    border: 1px solid var(--ceplan-neutral-70);
+    background-color: var(--ceplan-neutral-10);
+    color: var(--ceplan-neutral-70);
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.doc-toggle .btn-toggle:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-right: none;
+}
+
+.doc-toggle .btn-toggle:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.doc-toggle .btn-toggle.active {
+    background-color: var(--ceplan-neutral-70);
+    color: var(--ceplan-neutral-10);
+}
+
+/* Inputs */
+.form-label-ceplan {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ceplan-neutral-100);
+    margin-bottom: 4px;
+}
+
+.input-ceplan {
+    border: 1px solid var(--ceplan-neutral-40);
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.input-ceplan:focus {
+    outline: none;
+    border-color: var(--ceplan-blue-60);
+    box-shadow: 0 0 0 2px rgba(1, 86, 172, 0.15);
+}
+
+.input-ceplan.is-invalid {
+    border-color: var(--ceplan-error) !important;
+}
+
+.input-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.input-icon-eye {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.field-error {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ceplan-error);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.forgot-password-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ceplan-blue-60);
+    text-decoration: none;
+}
+
+.forgot-password-link:hover {
+    text-decoration: underline;
+}
+
+/* Botón ingresar (se ve "deshabilitado" hasta llenar campos, como en el diseño) */
+.btn-ingresar {
+    width: 100%;
+    height: 44px;
+    background-color: var(--ceplan-blue-30);
+    color: var(--ceplan-neutral-10);
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 16px;
+    transition: background-color .15s ease-in-out;
+}
+
+.btn-ingresar.enabled {
+    background-color: var(--ceplan-blue-60);
+    cursor: pointer;
+}
+
+/* Bloque de ayuda */
+.help-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.help-card img {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.help-card .help-text {
+    font-size: 14px;
+    color: var(--ceplan-neutral-80);
+}
+
+.help-card .help-text a {
+    color: var(--ceplan-blue-link);
+    text-decoration: none;
+}
+
+/* ---------- Cuenta bloqueada ---------- */
+.blocked-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 48px 56px;
+    text-align: center;
+    max-width: 376px;
+}
+
+.blocked-card img {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 16px auto;
+}
+
+.blocked-card h5 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.blocked-card p {
+    font-size: 14px;
+    color: var(--ceplan-neutral-80);
+    margin: 0;
+}
+
+/* ---------- Toast (sesión expirada) ---------- */
+.toast-session {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    width: 420px;
+    max-width: calc(100% - 32px);
+    background-color: var(--ceplan-toast-bg);
+    border: 1px solid var(--ceplan-blue-60);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.toast-session .toast-icon {
+    color: var(--ceplan-blue-60);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.toast-session .toast-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ceplan-neutral-100);
+    flex: 1;
+}
+
+.toast-session .toast-close {
+    color: var(--ceplan-neutral-80);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.toast-session .toast-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--ceplan-blue-60);
+    border-radius: 0 0 0 6px;
+    animation: toast-progress-shrink 6s linear forwards;
+}
+
+@keyframes toast-progress-shrink {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+/* ---------- Footer institucional ---------- */
+.ceplan-footer {
+    background-color: var(--ceplan-neutral-20);
+    border-top: 1px solid var(--ceplan-neutral-40);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 39px;
+    font-size: 11px;
+    color: #fff;
+}
+
+.ceplan-footer-right {
+    justify-content: flex-end;
+}
+
+.ceplan-footer .footer-support {
+    color: var(--ceplan-neutral-80);
+    font-size: 12px;
+}
+
+.ceplan-footer .footer-blocks {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.ceplan-footer .footer-seal {
+    height: 44px;
+}
+
+.ceplan-footer .footer-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ceplan-neutral-70);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* ---------- Pantalla de activación de cuenta ---------- */
+.activacion-icon {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 18px auto;
+}
+
+.validation-summary-errors ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.text-danger {
+    font-size: 13px;
+}
+
+/* =====================================================================
+   Perfil de usuario (panel interno /Usuarios)
+   ===================================================================== */
+
+.perfil-shell {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Sidebar de iconos */
+.perfil-sidebar {
+    width: 76px;
+    flex-shrink: 0;
+    background-color: var(--ceplan-neutral-10);
+    border-right: 1px solid var(--ceplan-neutral-40);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 28px;
+}
+
+.perfil-sidebar .sidebar-toggle {
+    background: none;
+    border: none;
+    padding: 8px;
+}
+
+.perfil-sidebar .sidebar-toggle img {
+    width: 20px;
+    height: 20px;
+}
+
+.perfil-sidebar .sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.perfil-sidebar .sidebar-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.perfil-sidebar .sidebar-icon img {
+    width: 20px;
+    height: 20px;
+}
+
+.perfil-sidebar .sidebar-icon.active {
+    background-color: var(--ceplan-sidebar-active-bg);
+}
+
+/* Columna principal */
+.perfil-content-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Header con notificaciones / usuario */
+.perfil-header {
+    background-color: var(--ceplan-red-80);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 14px 24px;
+    color: #fff;
+}
+
+.perfil-header .header-icon-btn {
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
+    position: relative;
+    display: flex;
+}
+
+.perfil-header .header-icon-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+.perfil-header .header-icon-btn .badge-count {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: var(--ceplan-blue-60);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 1px 5px;
+    line-height: 1.3;
+}
+
+.perfil-header .header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+}
+
+.perfil-header .header-user-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.perfil-header .header-user .user-text {
+    text-align: right;
+    line-height: 1.3;
+}
+
+.perfil-header .header-user .user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.perfil-header .header-user .user-role {
+    font-size: 12px;
+    opacity: .85;
+}
+
+/* Breadcrumb + título */
+.perfil-body {
+    flex: 1;
+    padding: 24px 32px;
+}
+
+.perfil-breadcrumb {
+    font-size: 13px;
+    color: var(--ceplan-neutral-80);
+    margin-bottom: 4px;
+}
+
+.perfil-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+}
+
+/* Tarjeta principal */
+.perfil-card {
+    background-color: var(--ceplan-neutral-10);
+    border-radius: 8px;
+    padding: 24px 24px 0 24px;
+}
+
+.perfil-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 24px;
+}
+
+.perfil-summary .avatar {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+}
+
+.perfil-summary .perfil-nombre {
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.perfil-summary .perfil-cargo {
+    color: var(--ceplan-neutral-80);
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.perfil-summary .perfil-dependencia {
+    color: var(--ceplan-neutral-80);
+    font-size: 14px;
+}
+
+.badge-activo {
+    background-color: var(--ceplan-green-bg);
+    color: var(--ceplan-green-text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+.badge-inactivo {
+    background-color: var(--ceplan-neutral-20);
+    color: var(--ceplan-neutral-80);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+/* Tabs */
+.perfil-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--ceplan-neutral-40);
+}
+
+.perfil-tabs li {
+    flex: 1;
+}
+
+.perfil-tabs .tab-link {
+    display: block;
+    text-align: center;
+    padding: 0 0 14px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #8a929a;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.perfil-tabs .tab-link.active {
+    color: var(--ceplan-blue-60);
+    border-bottom-color: var(--ceplan-blue-60);
+}
+
+/* Formulario de datos */
+.perfil-form {
+    padding: 28px 0 32px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 24px;
+}
+
+.perfil-field label {
+    display: block;
+    font-size: 14px;
+    color: var(--ceplan-neutral-100);
+    margin-bottom: 6px;
+}
+
+.perfil-field label .optional {
+    color: var(--ceplan-neutral-70);
+    font-weight: 400;
+}
+
+.perfil-field .field-value {
+    border: 1px solid var(--ceplan-neutral-40);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 40px;
+}
+
+.perfil-field .field-value.readonly {
+    background-color: var(--ceplan-neutral-20);
+    color: var(--ceplan-neutral-80);
+}
+
+.perfil-field .field-value.editable {
+    background-color: #fff;
+}
+
+.perfil-field .field-value .edit-icon {
+    color: var(--ceplan-blue-60);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ---------- Diálogo de sesión por expirar ---------- */
+.session-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24,26,28,0.5);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.session-dialog {
+    background: var(--ceplan-neutral-10);
+    border-radius: 8px;
+    max-width: 520px;
+    width: calc(100% - 32px);
+    overflow: hidden;
+}
+
+.session-dialog .dialog-body {
+    padding: 28px 28px 20px 28px;
+    display: flex;
+    gap: 16px;
+}
+
+.session-dialog .dialog-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ceplan-amber);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.session-dialog h5 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.session-dialog p {
+    font-size: 16px;
+    margin: 0;
+    color: var(--ceplan-neutral-100);
+}
+
+.session-dialog .dialog-footer {
+    background: var(--ceplan-neutral-20);
+    padding: 16px 28px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-extender-sesion {
+    background-color: var(--ceplan-amber);
+    color: var(--ceplan-neutral-100);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-weight: 500;
+    font-size: 14px;
+}
